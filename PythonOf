@@ -1,0 +1,57 @@
+from rdflib import Graph, Namespace, URIRef
+
+# 建立 Graph
+g = Graph()
+
+# Namespace
+EX = Namespace("https://example.org/chemistry/")
+
+# -------------------
+# Entities
+# -------------------
+
+GeometryStructure = EX.GeometryStructure
+CompoundDescription = EX.CompoundDescription
+BondAngle = EX.BondAngle
+
+Angle109 = EX.Angle109
+Angle120 = EX.Angle120
+Angle180 = EX.Angle180
+
+Tetrahedral = EX.Tetrahedral
+PlanarPyramidal = EX.PlanarPyramidal
+Linear = EX.Linear
+
+# -------------------
+# Predicates
+# -------------------
+
+usageOf = EX.usageOf
+descriptOf = EX.descriptOf
+DeterminedBy = EX.DeterminedBy
+IncludeOf = EX.IncludeOf
+GeometricOf = EX.GeometricOf
+
+# -------------------
+# Triples
+# -------------------
+
+g.add((EX.We, usageOf, GeometryStructure))
+
+g.add((GeometryStructure, descriptOf, CompoundDescription))
+
+g.add((GeometryStructure, DeterminedBy, BondAngle))
+
+g.add((BondAngle, IncludeOf, Angle109))
+g.add((BondAngle, IncludeOf, Angle120))
+g.add((BondAngle, IncludeOf, Angle180))
+
+g.add((Angle109, GeometricOf, Tetrahedral))
+g.add((Angle120, GeometricOf, PlanarPyramidal))
+g.add((Angle180, GeometricOf, Linear))
+
+# -------------------
+# 輸出 Turtle
+# -------------------
+
+print(g.serialize(format="turtle"))
